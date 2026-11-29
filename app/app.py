@@ -63,14 +63,14 @@ model = load_model()
 results_df = load_results()
 
 # ── Custom SVGs ──
-LOGO_SVG = """
-<svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect x="2" y="2" width="38" height="38" rx="10" fill="#181C24" stroke="#F59E0B" stroke-width="1.5"/>
-  <path d="M11 29L21 12L31 29H11Z" stroke="#F59E0B" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M16 29L21 20L26 29" stroke="#38BDF8" stroke-width="1.8" stroke-linejoin="round"/>
-  <circle cx="21" cy="12" r="2.2" fill="#F59E0B"/>
-</svg>
-"""
+LOGO_SVG = (
+    '<svg width="42" height="42" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">'
+    '<rect x="2" y="2" width="38" height="38" rx="10" fill="#181C24" stroke="#F59E0B" stroke-width="1.5"/>'
+    '<path d="M11 29L21 12L31 29H11Z" stroke="#F59E0B" stroke-width="2" stroke-linejoin="round"/>'
+    '<path d="M16 29L21 20L26 29" stroke="#38BDF8" stroke-width="1.8" stroke-linejoin="round"/>'
+    '<circle cx="21" cy="12" r="2.2" fill="#F59E0B"/>'
+    '</svg>'
+)
 
 ICON_BINDER = """
 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -330,18 +330,13 @@ components.html(
 
 # ── Header ──
 st.markdown(
-    f"""
-    <div class="hero-bar">
-        <div class="hero-left">
-            {LOGO_SVG}
-            <div>
-                <div class="hero-title">Concrete Compressive Strength Predictor</div>
-                <div class="hero-sub">Mix-design strength estimation powered by tuned Gradient Boosting (R² = 0.9450)</div>
-            </div>
-        </div>
-        <div class="model-badge">GBR Pipeline &bull; 10 Features</div>
-    </div>
-    """,
+    f'<div class="hero-bar">'
+    f'<div class="hero-left">{LOGO_SVG}'
+    f'<div><div class="hero-title">Concrete Compressive Strength Predictor</div>'
+    f'<div class="hero-sub">Mix-design strength estimation powered by tuned Gradient Boosting (R² = 0.9450)</div>'
+    f'</div></div>'
+    f'<div class="model-badge">GBR Pipeline &bull; 10 Features</div>'
+    f'</div>',
     unsafe_allow_html=True,
 )
 
