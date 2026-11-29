@@ -1,0 +1,8 @@
+Model,R2,RMSE,MAE
+Linear Regression,0.5849,11.1283,8.8258
+Ridge,0.5848,11.1288,8.827
+Lasso,0.5835,11.1466,8.8525
+Decision Tree,0.8702,6.2219,4.0636
+Random Forest,0.9197,4.8959,3.4437
+Gradient Boosting,0.9424,4.1471,2.5975
+Gradient Boosting (Tuned),0.945,4.0519,2.5032

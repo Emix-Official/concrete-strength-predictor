@@ -38,13 +38,13 @@ streamlit run app/app.py
 | 10 | Omorogieva Idahosa Anthony | 24/0976 | Presentation Slides & QA Testing | `slides/`, app testing |
 
 ## Results
-_Member 8 / Member 9: add the model comparison table (R², RMSE, MAE) here._
 
-| Model | R² | RMSE | MAE |
+| Model | R² | RMSE (MPa) | MAE (MPa) |
 |---|---|---|---|
-| Linear Regression | | | |
-| Ridge | | | |
-| Lasso | | | |
-| Decision Tree | | | |
-| Random Forest | | | |
-| Gradient Boosting / XGBoost | | | |
+| Linear Regression | 0.5849 | 11.1283 | 8.8258 |
+| Ridge | 0.5848 | 11.1288 | 8.8270 |
+| Lasso | 0.5835 | 11.1466 | 8.8525 |
+| Decision Tree | 0.8702 | 6.2219 | 4.0636 |
+| Random Forest | 0.9197 | 4.8959 | 3.4437 |
+| Gradient Boosting | 0.9424 | 4.1471 | 2.5975 |
+| **Gradient Boosting (Tuned)** | **0.9450** | **4.0519** | **2.5032** |
