@@ -78,19 +78,19 @@ def html(s):
 
 
 html(f"""<style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap');
-.stApp, .stApp p, .stApp label, .stApp input, .stApp button, .stApp li, .stApp td, .stApp th {{font-family:'Inter',sans-serif;}}
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap');
+html, body, .stApp, .stApp [data-testid="stMarkdownContainer"], .stApp [data-baseweb="tab"], .stApp [data-baseweb="slider"], .stApp p, .stApp h1, .stApp h2, .stApp h3, .stApp h4, .stApp label, .stApp input, .stApp textarea, .stApp select, .stApp button, .stApp li, .stApp td, .stApp th, .stApp span:not([data-testid="stIconMaterial"]):not([class*="material"]) {{font-family:'Outfit',sans-serif;}}
 #MainMenu, footer, header[data-testid="stHeader"] {{visibility:hidden;}}
 .block-container {{max-width:1120px;padding-top:2rem;padding-bottom:4rem;}}
 .top {{display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid {LINE};padding-bottom:1.1rem;margin-bottom:.6rem;}}
 .brand {{display:flex;align-items:center;gap:.9rem;}}
-.tt {{font-family:'Cormorant Garamond',serif;font-size:2.1rem;font-weight:600;line-height:1.1;}}
+.tt {{font-family:'Outfit',sans-serif;font-size:2.1rem;font-weight:600;line-height:1.1;}}
 .ts {{color:{MUTED};font-size:.95rem;margin-top:.15rem;}}
 .badge {{border:1px solid {GOLD};color:#8A6B24;padding:.3rem .85rem;border-radius:999px;font-size:.82rem;white-space:nowrap;}}
-.h {{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:600;margin:1.3rem 0 .5rem;padding-bottom:.3rem;border-bottom:1px solid {LINE};}}
+.h {{font-family:'Outfit',sans-serif;font-size:1.4rem;font-weight:600;margin:1.3rem 0 .5rem;padding-bottom:.3rem;border-bottom:1px solid {LINE};}}
 .result {{border:1px solid {LINE};border-top:3px solid {GOLD};border-radius:4px;padding:1.6rem 1.8rem;background:#FFFEFB;}}
 .rl {{color:{MUTED};font-size:.92rem;}}
-.rv {{font-family:'Cormorant Garamond',serif;font-size:4.4rem;font-weight:600;line-height:1.05;}}
+.rv {{font-family:'Outfit',sans-serif;font-size:4.4rem;font-weight:600;line-height:1.05;}}
 .rv span {{font-size:1.4rem;color:{GOLD};font-weight:500;margin-left:.3rem;}}
 .rr {{font-size:.95rem;margin-top:.1rem;}}
 .rg {{margin-top:.9rem;font-size:.9rem;color:{MUTED};}} .rg b {{color:{INK};}}
@@ -100,7 +100,7 @@ html(f"""<style>
 .sr {{display:grid;grid-template-columns:10.5rem 1fr 5.5rem;gap:.8rem;align-items:center;margin:.45rem 0;font-size:.88rem;}}
 .sb {{height:8px;background:#F3EFE6;border-radius:4px;}} .sb i {{display:block;height:100%;border-radius:4px;}}
 .mix {{border:1px solid {LINE};border-radius:8px;padding:1rem 1.1rem;font-size:.9rem;line-height:1.7;}}
-.mix b {{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:600;color:{INK};}}
+.mix b {{font-family:'Outfit',sans-serif;font-size:1.8rem;font-weight:600;color:{INK};}}
 .stButton > button {{width:100%;border-radius:8px;font-weight:500;}}
 .stButton > button[kind="secondary"] {{border:1px solid {LINE};background:#fff;}}
 .stButton > button[kind="secondary"]:hover {{border-color:{GOLD};color:#8A6B24;}}
@@ -121,7 +121,7 @@ html(f"""<div class="top"><div class="brand">{logo}<div><div class="tt">Concrete
 for k, v in PRESETS["Standard structural"].items():
     st.session_state.setdefault(k, int(v) if k == "age" else float(v))
 
-t_pred, t_design, t_how = st.tabs(["Predict", "Design a mix", "How it works"])
+t_pred, t_design, t_how, t_team = st.tabs(["Predict", "Design a mix", "How it works", "Contributors"])
 
 # ───────────── Predict ─────────────
 with t_pred:
@@ -178,6 +178,7 @@ with t_pred:
                  + base.mark_point(color=GOLD, filled=True, size=45).encode(y="MPa:Q", tooltip=["Days", alt.Tooltip("MPa:Q", format=".1f")])
                  + alt.Chart(pd.DataFrame({"Days": [m["age"]]})).mark_rule(color=INK, strokeDash=[4, 4]).encode(x="Days:Q"))
         st.altair_chart(chart.properties(width="container", height=230)
+                        .configure(font="Outfit")
                         .configure_axis(grid=True, gridColor="#F0ECE2", domain=False, labelColor=MUTED, titleColor=MUTED)
                         .configure_view(strokeWidth=0))
 
@@ -246,6 +247,7 @@ with t_how:
         y=alt.Y("Model:N", sort=None, title=None), x=alt.X("R2:Q", title="R² (higher is better)", scale=alt.Scale(domain=[0, 1])),
         color=alt.condition(alt.datum.R2 == float(best.R2), alt.value(GOLD), alt.value("#DDD7C7")),
         tooltip=["Model", "R2", "RMSE", "MAE"]).properties(width="container", height=240)
+        .configure(font="Outfit")
         .configure_axis(grid=False, domain=False, labelColor=MUTED, titleColor=MUTED).configure_view(strokeWidth=0))
     st.dataframe(results, hide_index=True)
 
@@ -253,7 +255,7 @@ with t_how:
     imp = pd.DataFrame({"Factor": [NICE.get(f, f) for f in ALL], "Importance": model.named_steps["model"].feature_importances_}).sort_values("Importance")
     st.altair_chart(alt.Chart(imp).mark_bar(size=14, color=GOLD).encode(
         y=alt.Y("Factor:N", sort=None, title=None), x=alt.X("Importance:Q", axis=alt.Axis(format="%"), title=None))
-        .properties(width="container", height=260).configure_axis(grid=False, domain=False, labelColor=MUTED).configure_view(strokeWidth=0))
+        .properties(width="container", height=260).configure(font="Outfit").configure_axis(grid=False, domain=False, labelColor=MUTED).configure_view(strokeWidth=0))
 
     html('<div class="h">What each input means</div>')
     st.dataframe(pd.DataFrame([{"Input": f"{v[0]} ({v[1]})", "What it is": v[2],
@@ -265,3 +267,13 @@ with t_how:
         "- On completely new mixes, accuracy is lower than the headline score. It is a fast estimate, not a replacement for lab testing.\n"
         "- It does not know cement type, temperature, or how the concrete was placed and cured.\n"
         "- Values outside the ranges above are guesses, and the app warns you when that happens.")
+
+# ───────────── Contributors ─────────────
+TEAM = [('Abiodun Olaoluwa Anuoluwapo', '24/0094', 'Project Lead & Deployment'), ('Adebayo Kehinde Abraham', '24/1866', 'Data Acquisition & Sourcing'), ('Ajani Samuel Eyitemi', '24/0910', 'Data Cleaning & Preprocessing'), ('Akintoye Abdul-Jabar Oluwatobiloba', '24/1420', 'Exploratory Data Analysis'), ('Babalola Oluwayoyinsola Nathan', '24/0485', 'Feature Engineering & Scaling'), ('Igbafe Alicia-Rhema Ayomikun', '24/0960', 'Baseline Modeling'), ('Omorogieva Idahosa Anthony', '24/0976', 'QA Testing')]
+with t_team:
+    html('<div class="h">The team behind this project</div>')
+    st.write("Built for our Machine Learning course. Thank you to everyone who put in the work.")
+    html("""<style>.tm {grid-template-columns:1.6fr .6fr 1.4fr;padding:.7rem 0;border-bottom:1px solid #E9E4D8;font-size:.95rem;}
+    .tm.hd {color:#6E6A60;font-size:.8rem;} .tm span:first-child {font-weight:500;}</style>""")
+    html('<div class="sr tm hd"><span>Name</span><span>Matric no.</span><span>Role</span></div>' +
+         "".join(f'<div class="sr tm"><span>{n}</span><span>{m}</span><span>{r}</span></div>' for n, m, r in TEAM))
