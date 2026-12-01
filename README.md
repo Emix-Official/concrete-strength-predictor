@@ -32,7 +32,7 @@ streamlit run app/app.py
 | 4 | Akintoye Abdul-Jabar Oluwatobiloba | 24/1420 | Exploratory Data Analysis (EDA) | `notebooks/03_eda.ipynb` |
 | 5 | Babalola Oluwayoyinsola Nathan | 24/0485 | Feature Engineering & Scaling | `notebooks/04_feature_engineering.ipynb` |
 | 6 | Igbafe Alicia-Rhema Ayomikun | 24/0960 | Baseline Modeling (Linear Models) | `notebooks/05_baseline_models.ipynb` |
-| 7 | Omorogieva Idahosa Anthony | 24/0976 | QA Testing | `slides/`, app testing |
+| 7 | Omorogieva Idahosa Anthony | 24/0976 | QA Testing |  app testing |
 
 ## Results
 
