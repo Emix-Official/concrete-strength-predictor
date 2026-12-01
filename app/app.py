@@ -5,7 +5,7 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
-st.set_page_config(page_title="Concrete Strength Predictor", layout="wide", initial_sidebar_state="collapsed")
+st.set_page_config(page_title="coMPAct", layout="wide", initial_sidebar_state="collapsed")
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 GOLD, INK, MUTED, LINE = "#B08D3C", "#1C1B18", "#6E6A60", "#E9E4D8"
@@ -114,7 +114,7 @@ best = results.loc[results.R2.idxmax()]
 err = typical_error(model)
 logo = (f'<svg width="40" height="40" viewBox="0 0 40 40" fill="none"><rect x="1.5" y="1.5" width="37" height="37" rx="6" '
         f'stroke="{GOLD}" stroke-width="1.5"/><path d="M10 28L20 11L30 28Z" stroke="{GOLD}" stroke-width="2" stroke-linejoin="round"/></svg>')
-html(f"""<div class="top"><div class="brand">{logo}<div><div class="tt">Concrete Strength Predictor</div>
+html(f"""<div class="top"><div class="brand">{logo}<div><div class="tt">coMPAct</div>
 <div class="ts">Estimate how strong a concrete mix will be before you pour it.</div></div></div>
 <div class="badge">Accuracy: R² {best.R2:.3f}</div></div>""")
 
